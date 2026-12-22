@@ -4,7 +4,7 @@ import Secret from "src/components/Secret";
 import Section from "src/components/Section";
 
 export default function About() {
-  const [bio, setBio] = useState<Bio>("Summer 2025");
+  const [bio, setBio] = useState<Bio>(CURRENT_BIO);
 
   return (
     <Section
@@ -56,6 +56,33 @@ export default function About() {
 }
 
 const bios = {
+  "Winter 2026": (
+    <>
+      I'm Adam, a software engineer at Stripe. But this site is now dedicated to
+      fun since I'm no longer using this primarily as a portfolio site, more as
+      a catalog of stuff for myself to reference.
+      <ui.br />
+      <ui.br />
+      The majority of things linked below on this site are fun little projects
+      that I did to keep myself entertained on the weekends in the past few
+      years, most of which are built with a UI library that I built for
+      consistency.
+      <ui.br />
+      <ui.br />
+      Of all the projects I've worked on, my favorite has always been, and
+      probably will always be, <Link to="https://adamovies.com">Adamovies</Link>
+      , my movie website that I maintain. Each year since the site's inception
+      in 2021, I strived to hit more reviews than the last, but that trend has
+      unfortunately ceased this year. too!
+      <ui.br />
+      <ui.br />
+      But the silver lining to seeing fewer movies is that after a decade
+      hiatus, I've finally returned to reading. That's right, after going nearly
+      10 years without reading a book, I picked one up back in March, and
+      managed to read almost 15 books this year. I'm hoping to get to 30 in
+      2027!
+    </>
+  ),
   "Summer 2025": (
     <>
       Aloha! I'm Adam Janicki, a software engineer currently doing all things
@@ -256,3 +283,5 @@ const bios = {
 } as const;
 
 type Bio = keyof typeof bios;
+
+const CURRENT_BIO = Object.keys(bios)[0] as Bio;
